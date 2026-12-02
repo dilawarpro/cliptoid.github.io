@@ -1,0 +1,30 @@
+# Cliptoid
+
+> Cliptoid is a free, browser-based TikTok downloader. Paste a public TikTok link to save the video without watermark in HD (MP4), the audio as MP3, slideshow photos, or copy the caption and hashtags. No sign-up, no app required, no daily limit. Cliptoid is independent and not affiliated with TikTok, ByteDance or Douyin.
+
+Cliptoid only works with public posts. It does not unlock private videos and never asks for a TikTok password. Quality depends on the original upload (SD, HD, and up to 4K when available). Contact: mailcliptoid@gmail.com
+
+## Main pages
+
+- [TikTok Downloader (home)](https://cliptoid.com/): paste a link, preview the post, save MP4, MP3 or slideshow photos.
+- [TikTok to MP3](https://cliptoid.com/download-tiktok-mp3.html): save TikTok audio as MP3.
+- [TikTok to MP4](https://cliptoid.com/tiktok-to-mp4.html): save TikTok videos as MP4 without watermark.
+- [TikTok slideshows and images](https://cliptoid.com/download-tiktok-stories.html): save photo posts one image at a time.
+- [TikTok caption copier](https://cliptoid.com/tiktok-caption.html): copy captions and hashtags.
+- [TikTok viewer](https://cliptoid.com/tiktok-viewer.html): preview a public TikTok post.
+- [TikTok watermark remover guide](https://cliptoid.com/tiktok-watermark-remover.html): what can and cannot be removed.
+- [TikTok downloader for iPhone](https://cliptoid.com/tiktok-downloader-iphone.html)
+- [TikTok downloader for PC and Mac](https://cliptoid.com/tiktok-downloader-pc.html)
+- [Step-by-step download guide](https://cliptoid.com/tiktok-download-guide.html)
+- [Troubleshooting](https://cliptoid.com/troubleshooting/): fixes when a download does not work.
+
+## Languages
+
+Available in English, Arabic, German, Spanish, French, Indonesian, Italian, Japanese, Korean, Malay, Dutch, Polish, Portuguese, Romanian, Russian, Thai, Turkish and Ukrainian, for example https://cliptoid.com/es.html.
+
+## Policies
+
+- [About](https://cliptoid.com/about.html)
+- [Privacy](https://cliptoid.com/privacy.html)
+- [Terms](https://cliptoid.com/terms.html)
+- [Disclaimer](https://cliptoid.com/disclaimer.html)

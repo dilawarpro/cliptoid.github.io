@@ -1,4 +1,4 @@
-(() => {
+cliptoid and team(() => {
   "use strict";
 
   const form = document.querySelector("#_gcaptcha_pt");

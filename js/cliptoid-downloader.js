@@ -19,28 +19,27 @@
   const apiHost = new URL(API_BASE).hostname;
   const mediaHostPattern = /\.tiktokcdn(?:-[a-z]{2})?\.com$/i;
   const historyStorageKey = "cliptoid.downloadHistory.v1";
-  const activityStorageKey = "cliptoid.activityStreak.v1";
   const downloadCountStorageKey = "cliptoid.downloadCount.v1";
   const milestoneLabels = { 1: "first", 10: "10th", 100: "100th", 1000: "1,000th", 100000: "100,000th" };
   const historyTranslations = {
-    en: { title: "Download History", hint: "Use Cliptoid or download content to grow your streak and earn points.", streak: "day streak", points: "points", day: "day", days: "days", clear: "Clear history", confirm: "Clear all download history?", empty: "No downloads in this period.", reload: "Reload", delete: "Delete" },
-    ar: { title: "سجل التنزيلات", hint: "استخدم Cliptoid أو نزّل المحتوى لزيادة سلسلة نشاطك وكسب النقاط.", streak: "يوم متتالٍ", points: "نقاط", day: "يوم", days: "أيام", clear: "مسح السجل", confirm: "هل تريد مسح سجل التنزيلات بالكامل؟", empty: "لا توجد تنزيلات في هذه الفترة.", reload: "إعادة التحميل", delete: "حذف" },
-    de: { title: "Download-Verlauf", hint: "Nutze Cliptoid oder lade Inhalte herunter, um deine Serie auszubauen und Punkte zu sammeln.", streak: "Tage in Folge", points: "Punkte", day: "Tag", days: "Tage", clear: "Verlauf löschen", confirm: "Den gesamten Downloadverlauf löschen?", empty: "Keine Downloads in diesem Zeitraum.", reload: "Erneut laden", delete: "Löschen" },
-    es: { title: "Historial de descargas", hint: "Usa Cliptoid o descarga contenido para mantener tu racha y ganar puntos.", streak: "días seguidos", points: "puntos", day: "día", days: "días", clear: "Borrar historial", confirm: "¿Borrar todo el historial de descargas?", empty: "No hay descargas en este período.", reload: "Volver a cargar", delete: "Eliminar" },
-    fr: { title: "Historique des téléchargements", hint: "Utilisez Cliptoid ou téléchargez du contenu pour faire durer votre série et gagner des points.", streak: "jours d’affilée", points: "points", day: "jour", days: "jours", clear: "Effacer l’historique", confirm: "Effacer tout l’historique des téléchargements ?", empty: "Aucun téléchargement pour cette période.", reload: "Recharger", delete: "Supprimer" },
-    id: { title: "Riwayat Unduhan", hint: "Gunakan Cliptoid atau unduh konten untuk menjaga rentetan dan mendapatkan poin.", streak: "hari berturut-turut", points: "poin", day: "hari", days: "hari", clear: "Hapus riwayat", confirm: "Hapus semua riwayat unduhan?", empty: "Tidak ada unduhan dalam periode ini.", reload: "Muat ulang", delete: "Hapus" },
-    it: { title: "Cronologia download", hint: "Usa Cliptoid o scarica contenuti per continuare la serie e ottenere punti.", streak: "giorni di fila", points: "punti", day: "giorno", days: "giorni", clear: "Cancella cronologia", confirm: "Cancellare tutta la cronologia dei download?", empty: "Nessun download in questo periodo.", reload: "Ricarica", delete: "Elimina" },
-    ja: { title: "ダウンロード履歴", hint: "Cliptoidを使ったりコンテンツをダウンロードしたりして、連続記録を伸ばしポイントを獲得しましょう。", streak: "日連続", points: "ポイント", day: "日", days: "日", clear: "履歴を消去", confirm: "すべてのダウンロード履歴を消去しますか？", empty: "この期間のダウンロードはありません。", reload: "再読み込み", delete: "削除" },
-    ko: { title: "다운로드 기록", hint: "Cliptoid를 사용하거나 콘텐츠를 다운로드해 연속 기록을 이어가고 포인트를 받으세요.", streak: "일 연속", points: "포인트", day: "일", days: "일", clear: "기록 지우기", confirm: "다운로드 기록을 모두 지울까요?", empty: "이 기간에는 다운로드가 없습니다.", reload: "다시 불러오기", delete: "삭제" },
-    ms: { title: "Sejarah Muat Turun", hint: "Gunakan Cliptoid atau muat turun kandungan untuk mengekalkan rentetan dan memperoleh mata.", streak: "hari berturut-turut", points: "mata", day: "hari", days: "hari", clear: "Kosongkan sejarah", confirm: "Kosongkan semua sejarah muat turun?", empty: "Tiada muat turun dalam tempoh ini.", reload: "Muat semula", delete: "Padam" },
-    nl: { title: "Downloadgeschiedenis", hint: "Gebruik Cliptoid of download content om je reeks voort te zetten en punten te verdienen.", streak: "dagen op rij", points: "punten", day: "dag", days: "dagen", clear: "Geschiedenis wissen", confirm: "De volledige downloadgeschiedenis wissen?", empty: "Geen downloads in deze periode.", reload: "Opnieuw laden", delete: "Verwijderen" },
-    pl: { title: "Historia pobierania", hint: "Korzystaj z Cliptoid lub pobieraj treści, aby utrzymać serię i zdobywać punkty.", streak: "dni z rzędu", points: "punkty", day: "dzień", days: "dni", clear: "Wyczyść historię", confirm: "Wyczyścić całą historię pobierania?", empty: "Brak pobrań w tym okresie.", reload: "Wczytaj ponownie", delete: "Usuń" },
-    pt: { title: "Histórico de transferências", hint: "Use o Cliptoid ou transfira conteúdo para manter a sequência e ganhar pontos.", streak: "dias seguidos", points: "pontos", day: "dia", days: "dias", clear: "Limpar histórico", confirm: "Limpar todo o histórico de transferências?", empty: "Não há transferências neste período.", reload: "Recarregar", delete: "Eliminar" },
-    ro: { title: "Istoricul descărcărilor", hint: "Folosește Cliptoid sau descarcă materiale pentru a continua seria și a câștiga puncte.", streak: "zile consecutive", points: "puncte", day: "zi", days: "zile", clear: "Șterge istoricul", confirm: "Ștergi tot istoricul descărcărilor?", empty: "Nu există descărcări în această perioadă.", reload: "Reîncarcă", delete: "Șterge" },
-    ru: { title: "История загрузок", hint: "Пользуйтесь Cliptoid или загружайте материалы, чтобы поддерживать серию и получать баллы.", streak: "дней подряд", points: "баллов", day: "день", days: "дней", clear: "Очистить историю", confirm: "Очистить всю историю загрузок?", empty: "За этот период загрузок нет.", reload: "Обновить", delete: "Удалить" },
-    th: { title: "ประวัติการดาวน์โหลด", hint: "ใช้ Cliptoid หรือดาวน์โหลดเนื้อหาเพื่อรักษาสถิติและรับคะแนน", streak: "วันติดต่อกัน", points: "คะแนน", day: "วัน", days: "วัน", clear: "ล้างประวัติ", confirm: "ล้างประวัติการดาวน์โหลดทั้งหมดหรือไม่", empty: "ไม่มีการดาวน์โหลดในช่วงนี้", reload: "โหลดใหม่", delete: "ลบ" },
-    tr: { title: "İndirme Geçmişi", hint: "Serinizi sürdürmek ve puan kazanmak için Cliptoid'i kullanın veya içerik indirin.", streak: "günlük seri", points: "puan", day: "gün", days: "gün", clear: "Geçmişi temizle", confirm: "Tüm indirme geçmişi temizlensin mi?", empty: "Bu dönemde indirme yok.", reload: "Yenile", delete: "Sil" },
-    uk: { title: "Історія завантажень", hint: "Користуйтеся Cliptoid або завантажуйте матеріали, щоб підтримувати серію та заробляти бали.", streak: "днів поспіль", points: "балів", day: "день", days: "днів", clear: "Очистити історію", confirm: "Очистити всю історію завантажень?", empty: "За цей період завантажень немає.", reload: "Оновити", delete: "Видалити" },
+    en: { title: "Download History", day: "day", days: "days", clear: "Clear history", confirm: "Clear all download history?", empty: "No downloads in this period.", reload: "Reload", delete: "Delete" },
+    ar: { title: "سجل التنزيلات", day: "يوم", days: "أيام", clear: "مسح السجل", confirm: "هل تريد مسح سجل التنزيلات بالكامل؟", empty: "لا توجد تنزيلات في هذه الفترة.", reload: "إعادة التحميل", delete: "حذف" },
+    de: { title: "Download-Verlauf", day: "Tag", days: "Tage", clear: "Verlauf löschen", confirm: "Den gesamten Downloadverlauf löschen?", empty: "Keine Downloads in diesem Zeitraum.", reload: "Erneut laden", delete: "Löschen" },
+    es: { title: "Historial de descargas", day: "día", days: "días", clear: "Borrar historial", confirm: "¿Borrar todo el historial de descargas?", empty: "No hay descargas en este período.", reload: "Volver a cargar", delete: "Eliminar" },
+    fr: { title: "Historique des téléchargements", day: "jour", days: "jours", clear: "Effacer l’historique", confirm: "Effacer tout l’historique des téléchargements ?", empty: "Aucun téléchargement pour cette période.", reload: "Recharger", delete: "Supprimer" },
+    id: { title: "Riwayat Unduhan", day: "hari", days: "hari", clear: "Hapus riwayat", confirm: "Hapus semua riwayat unduhan?", empty: "Tidak ada unduhan dalam periode ini.", reload: "Muat ulang", delete: "Hapus" },
+    it: { title: "Cronologia download", day: "giorno", days: "giorni", clear: "Cancella cronologia", confirm: "Cancellare tutta la cronologia dei download?", empty: "Nessun download in questo periodo.", reload: "Ricarica", delete: "Elimina" },
+    ja: { title: "ダウンロード履歴", day: "日", days: "日", clear: "履歴を消去", confirm: "すべてのダウンロード履歴を消去しますか？", empty: "この期間のダウンロードはありません。", reload: "再読み込み", delete: "削除" },
+    ko: { title: "다운로드 기록", day: "일", days: "일", clear: "기록 지우기", confirm: "다운로드 기록을 모두 지울까요?", empty: "이 기간에는 다운로드가 없습니다.", reload: "다시 불러오기", delete: "삭제" },
+    ms: { title: "Sejarah Muat Turun", day: "hari", days: "hari", clear: "Kosongkan sejarah", confirm: "Kosongkan semua sejarah muat turun?", empty: "Tiada muat turun dalam tempoh ini.", reload: "Muat semula", delete: "Padam" },
+    nl: { title: "Downloadgeschiedenis", day: "dag", days: "dagen", clear: "Geschiedenis wissen", confirm: "De volledige downloadgeschiedenis wissen?", empty: "Geen downloads in deze periode.", reload: "Opnieuw laden", delete: "Verwijderen" },
+    pl: { title: "Historia pobierania", day: "dzień", days: "dni", clear: "Wyczyść historię", confirm: "Wyczyścić całą historię pobierania?", empty: "Brak pobrań w tym okresie.", reload: "Wczytaj ponownie", delete: "Usuń" },
+    pt: { title: "Histórico de transferências", day: "dia", days: "dias", clear: "Limpar histórico", confirm: "Limpar todo o histórico de transferências?", empty: "Não há transferências neste período.", reload: "Recarregar", delete: "Eliminar" },
+    ro: { title: "Istoricul descărcărilor", day: "zi", days: "zile", clear: "Șterge istoricul", confirm: "Ștergi tot istoricul descărcărilor?", empty: "Nu există descărcări în această perioadă.", reload: "Reîncarcă", delete: "Șterge" },
+    ru: { title: "История загрузок", day: "день", days: "дней", clear: "Очистить историю", confirm: "Очистить всю историю загрузок?", empty: "За этот период загрузок нет.", reload: "Обновить", delete: "Удалить" },
+    th: { title: "ประวัติการดาวน์โหลด", day: "วัน", days: "วัน", clear: "ล้างประวัติ", confirm: "ล้างประวัติการดาวน์โหลดทั้งหมดหรือไม่", empty: "ไม่มีการดาวน์โหลดในช่วงนี้", reload: "โหลดใหม่", delete: "ลบ" },
+    tr: { title: "İndirme Geçmişi", day: "gün", days: "gün", clear: "Geçmişi temizle", confirm: "Tüm indirme geçmişi temizlensin mi?", empty: "Bu dönemde indirme yok.", reload: "Yenile", delete: "Sil" },
+    uk: { title: "Історія завантажень", day: "день", days: "днів", clear: "Очистити історію", confirm: "Очистити всю історію завантажень?", empty: "За цей період завантажень немає.", reload: "Оновити", delete: "Видалити" },
   };
   const historyLanguage = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
   const historyCopy = historyTranslations[historyLanguage] || historyTranslations.en;
@@ -112,28 +111,6 @@
   };
   preconnect(apiUrl);
 
-  const getLocalDay = (date = new Date()) =>
-    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-
-  const markActiveDay = (pointsToAdd = 0) => {
-    try {
-      const today = getLocalDay();
-      const activity = JSON.parse(localStorage.getItem(activityStorageKey) || "null") || {};
-      const points = Number.isSafeInteger(activity.points) && activity.points >= 0 ? activity.points : 0;
-      if (activity.lastDay === today && pointsToAdd === 0) return { ...activity, points };
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      const previousStreak = Number.isSafeInteger(activity.streak) && activity.streak > 0 ? activity.streak : 0;
-      const streak = activity.lastDay === today ? previousStreak : activity.lastDay === getLocalDay(yesterday) ? previousStreak + 1 : 1;
-      const updatedActivity = { streak, lastDay: today, points: points + pointsToAdd };
-      localStorage.setItem(activityStorageKey, JSON.stringify(updatedActivity));
-      return updatedActivity;
-    } catch {
-      return { streak: 0, lastDay: "" };
-    }
-  };
-
-  markActiveDay();
   document.querySelectorAll(".cliptoid-related-links").forEach((section) => section.remove());
 
   const createElement = (tag, className, text) => {
@@ -170,9 +147,6 @@
       },
       download: {
         paths: ["M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"],
-      },
-      coins: {
-        paths: ["M12 2.75a9.25 9.25 0 1 0 0 18.5 9.25 9.25 0 0 0 0-18.5Z", "M12 5.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z", "M14.8 8.5c-.5-.8-1.4-1.2-2.8-1.2-1.5 0-2.7.7-2.7 1.8s1.2 1.8 2.7 1.8 2.7.7 2.7 1.8-1.2 1.8-2.7 1.8c-1.3 0-2.4-.5-2.9-1.4", "M12 6v12"],
       },
       copy: {
         paths: ["M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3", "M5 8h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"],
@@ -218,24 +192,6 @@
       iconElement = iconWrap;
     }
     button.replaceChildren(iconElement, createElement("span", "cliptoid-button__label", label));
-  };
-
-  const createFlameIcon = () => {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("focusable", "false");
-    svg.classList.add("cliptoid-flame");
-    [
-      ["cliptoid-flame__outer", "M12 2c.8 3.2 5.5 5.6 5.5 12.5a5.5 5.5 0 0 1-11 0c0-2.4.9-4.2 2.2-5.4.2 1.5.9 2.5 1.8 2.9C10.2 8.6 10.6 4.8 12 2Z"],
-      ["cliptoid-flame__inner", "M12 20a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.3-2.5 2.8-4 1.5 1.5 2.8 2.4 2.8 4A2.8 2.8 0 0 1 12 20Z"],
-    ].forEach(([className, pathData]) => {
-      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("class", className);
-      path.setAttribute("d", pathData);
-      svg.append(path);
-    });
-    return svg;
   };
 
   const setButtonLabel = (button, label) => {
@@ -335,20 +291,14 @@
   const historyHeader = createElement("div", "cliptoid-history__header");
   const historyHeading = createElement("h2", "", historyCopy.title);
   historyHeading.id = "cliptoid-history-title";
-  const streakLabel = createElement("p", "cliptoid-history__streak");
-  const streakHint = createElement(
-    "p",
-    "cliptoid-history__hint",
-    historyCopy.hint
-  );
   const historyActions = createElement("div", "cliptoid-history__actions");
   const clearHistoryButton = createElement("button", "cliptoid-history__action", historyCopy.clear);
   clearHistoryButton.type = "button";
   addButtonIcon(clearHistoryButton, "trash");
   historyActions.append(clearHistoryButton);
   const historyTitleGroup = createElement("div", "cliptoid-history__title");
-  historyTitleGroup.append(historyHeading, streakHint);
-  historyHeader.append(historyTitleGroup, streakLabel, historyActions);
+  historyTitleGroup.append(historyHeading);
+  historyHeader.append(historyTitleGroup, historyActions);
 
   const historyFilters = createElement("div", "cliptoid-history__filters");
   historyFilters.setAttribute("role", "group");
@@ -397,25 +347,6 @@
   };
 
   const renderHistory = () => {
-    const activity = (() => {
-      try {
-        return JSON.parse(localStorage.getItem(activityStorageKey) || "null") || { streak: 0 };
-      } catch {
-        return { streak: 0 };
-      }
-    })();
-    const streakDays = Number.isSafeInteger(activity.streak) && activity.streak > 0 ? activity.streak : 0;
-    const points = Number.isSafeInteger(activity.points) && activity.points >= 0 ? activity.points : 0;
-    streakLabel.classList.toggle("is-active", streakDays > 0);
-    streakLabel.setAttribute("aria-label", `${streakDays} ${historyCopy.streak}, ${points} ${historyCopy.points}`);
-    const pointsDisplay = createElement("span", "cliptoid-history__points");
-    pointsDisplay.append(createIcon("coins"), createElement("span", "", `${points} ${historyCopy.points}`));
-    streakLabel.replaceChildren(
-      createFlameIcon(),
-      createElement("strong", "cliptoid-history__streak-count", String(streakDays)),
-      createElement("span", "cliptoid-history__streak-label", historyCopy.streak),
-      pointsDisplay
-    );
     historyFilters.replaceChildren();
     [1, 7, 30].forEach((days) => {
       const filter = createElement("button", "cliptoid-history__filter", `${days} ${days === 1 ? historyCopy.day : historyCopy.days}`);
@@ -632,7 +563,7 @@
     const toast = createElement("div", "cliptoid-first-download-toast");
     toast.setAttribute("role", "status");
     toast.setAttribute("aria-live", "polite");
-    toast.append(createElement("span", "", "Your first download is complete. Keep using Cliptoid to grow your streak and points."));
+    toast.append(createElement("span", "", "Your first download is complete. Thanks for using Cliptoid!"));
     const cancelButton = createElement("button", "", "Cancel");
     cancelButton.type = "button";
     toast.append(cancelButton);
@@ -715,7 +646,6 @@
   // any link shape) replaces its earlier entry and moves it to the top with the new time,
   // so the list never shows the same media twice.
   const saveDownloadHistory = async (info, sourceUrl) => {
-    markActiveDay(1);
     const downloadCount = incrementDownloadCount();
     const submittedUrl = String(sourceUrl || "").trim();
     const key = historyKeyFor(info, submittedUrl);
@@ -2295,7 +2225,6 @@
 
     if (!timingBase || performance.now() - timingBase > 10000) startTiming();
     logStep("lookup started");
-    markActiveDay();
     // A different link supersedes whatever was in flight (instead of being ignored).
     activeController?.abort();
     const controller = new AbortController();
